@@ -1,0 +1,27 @@
+[project]
+name = "winprob"
+version = "0.1.0"
+description = "Bayesian in-game win probability for soccer — implementation of Robberechts, Van Haaren & Davis (KDD 2021)"
+readme = "README.md"
+requires-python = ">=3.9,<3.10"
+dependencies = [
+    # PyMC3 (as used in the paper) and its era-matched scientific stack
+    "pymc3==3.11.5",
+    "theano-pymc==1.1.2",
+    "arviz==0.11.4",
+    "xarray==0.20.2",
+    "numpy==1.21.6",
+    "scipy==1.7.3",
+    "pandas==1.3.5",
+    "matplotlib==3.5.3",
+    "requests>=2.28",
+    # arviz 0.11 imports pkg_resources, removed from setuptools >= 81
+    "setuptools<81",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["winprob"]
